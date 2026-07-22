@@ -1,0 +1,5 @@
+dataset,tokenizer,order,alpha,split_seed,n_train,n_test,n_classes,accuracy,beta_q,mean_perplexity,per_class_perplexity,mean_empirical_kl,pinsker_radius,lower,upper,runtime_seconds
+fancyzhx/ag_news,word,3,0.1,7,120000,7600,4,0.897763,0.010463,2444.1548,0:2493.33;1:2829.68;2:1403.22;3:3050.39,363.4831,13.48006,0.0,1.0,10.3
+fancyzhx/ag_news,char,5,0.1,7,120000,7600,4,0.909342,0.004694,3.9284,0:3.81;1:4.08;2:3.72;3:4.10,315.3527,12.555856,0.0,1.0,16.2
+stanfordnlp/imdb,word,3,0.1,7,25000,25000,2,0.86376,0.010108,3568.5004,0:3175.45;1:3961.56,2361.6039,34.36236,0.0,1.0,33.1
+stanfordnlp/imdb,char,5,0.1,7,25000,25000,2,0.80784,0.011566,4.3662,0:4.31;1:4.42,1898.9437,30.812593,0.0,1.0,53.0

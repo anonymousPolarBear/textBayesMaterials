@@ -1,0 +1,13 @@
+dataset:
+  source: hf
+  name: stanfordnlp/imdb
+  text_column: text
+  label_column: label
+  train_split: train
+  test_split: test
+model:
+  kind: ngram
+  order: 5
+  tokenizer: char
+  alpha: 0.1
+output: results/runs/imdb_ngram_char

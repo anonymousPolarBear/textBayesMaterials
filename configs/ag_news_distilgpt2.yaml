@@ -1,0 +1,25 @@
+# DistilGPT-2 configuration for AG News (reference implementation, model-scale ablation).
+# Same AG News recipe as the GPT-2 base reference run, swapping the base model.
+# Seeded configuration behind the paper's model-strength ablation; one fixed,
+# unswept configuration. See experiments/gpt2_scaling/.
+dataset:
+  source: hf
+  name: fancyzhx/ag_news
+  text_column: text
+  label_column: label
+  train_split: train
+  test_split: test
+model:
+  kind: gpt2
+  model_name: distilgpt2    # DistilGPT-2, 82M params, native GPT-2 BPE tokenizer
+  max_length: 128           # right-truncation; documents kept from the start
+  epochs: 1
+  batch_size: 16            # micro-batch
+  grad_accum: 1             # effective batch = 16
+  learning_rate: 5.0e-5     # AdamW, linear decay to 0, no warmup
+  weight_decay: 0.0
+  warmup_ratio: 0.0
+  precision: bf16
+  seed: 7                   # python / numpy / torch
+  eval_batch_size: 32
+output: results/runs/ag_news_distilgpt2

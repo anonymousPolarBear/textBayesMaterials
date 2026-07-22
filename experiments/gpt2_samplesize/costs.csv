@@ -1,0 +1,21 @@
+dataset,scope,gpu,model_name,n_train_docs,fit_seconds,eval_perplexity_seconds,peak_vram_allocated_gb,peak_vram_reserved_gb,train_truncation_fraction,eval_truncation_fraction,amp_dtype,train_fraction,classifier_eval_seconds,total_gpu_hours
+ag_news_frac010,0,NVIDIA GeForce RTX 5060 Ti,gpt2,3000,17.68,2.06,5.036,7.587,0.0007,0.0005,torch.bfloat16,0.1,,
+ag_news_frac010,1,NVIDIA GeForce RTX 5060 Ti,gpt2,3000,16.15,1.98,5.535,7.6,0.0013,0.0005,torch.bfloat16,0.1,,
+ag_news_frac010,2,NVIDIA GeForce RTX 5060 Ti,gpt2,3000,19.28,2.43,6.029,7.6,0.01,0.01,torch.bfloat16,0.1,,
+ag_news_frac010,3,NVIDIA GeForce RTX 5060 Ti,gpt2,3000,18.87,2.83,6.524,7.602,0.012,0.0132,torch.bfloat16,0.1,,
+ag_news_frac010,overall,NVIDIA GeForce RTX 5060 Ti,gpt2,12000,71.98,9.3,6.524,7.602,,,torch.bfloat16,0.1,174.75,0.0711
+ag_news_frac025,0,NVIDIA GeForce RTX 5060 Ti,gpt2,7500,42.96,1.97,5.034,20.848,0.0008,0.0005,torch.bfloat16,0.25,,
+ag_news_frac025,1,NVIDIA GeForce RTX 5060 Ti,gpt2,7500,42.05,1.96,5.525,20.848,0.0012,0.0005,torch.bfloat16,0.25,,
+ag_news_frac025,2,NVIDIA GeForce RTX 5060 Ti,gpt2,7500,50.83,2.39,6.028,20.848,0.0107,0.01,torch.bfloat16,0.25,,
+ag_news_frac025,3,NVIDIA GeForce RTX 5060 Ti,gpt2,7500,48.11,2.82,6.532,20.848,0.0105,0.0132,torch.bfloat16,0.25,,
+ag_news_frac025,overall,NVIDIA GeForce RTX 5060 Ti,gpt2,30000,183.96,9.13,6.532,20.848,,,torch.bfloat16,0.25,174.06,0.102
+ag_news_frac050,0,NVIDIA GeForce RTX 5060 Ti,gpt2,15000,86.4,1.98,5.03,20.848,0.0007,0.0005,torch.bfloat16,0.5,,
+ag_news_frac050,1,NVIDIA GeForce RTX 5060 Ti,gpt2,15000,83.87,1.96,5.532,20.848,0.001,0.0005,torch.bfloat16,0.5,,
+ag_news_frac050,2,NVIDIA GeForce RTX 5060 Ti,gpt2,15000,100.71,2.4,6.028,20.848,0.0112,0.01,torch.bfloat16,0.5,,
+ag_news_frac050,3,NVIDIA GeForce RTX 5060 Ti,gpt2,15000,97.0,2.82,6.529,20.848,0.0107,0.0132,torch.bfloat16,0.5,,
+ag_news_frac050,overall,NVIDIA GeForce RTX 5060 Ti,gpt2,60000,367.98,9.16,6.529,20.848,,,torch.bfloat16,0.5,174.64,0.1533
+ag_news_frac100,0,NVIDIA GeForce RTX 5060 Ti,gpt2,30000,172.75,1.98,5.034,20.848,0.0008,0.0005,torch.bfloat16,1.0,,
+ag_news_frac100,1,NVIDIA GeForce RTX 5060 Ti,gpt2,30000,168.08,1.97,5.531,20.848,0.0012,0.0005,torch.bfloat16,1.0,,
+ag_news_frac100,2,NVIDIA GeForce RTX 5060 Ti,gpt2,30000,201.74,2.4,6.034,20.848,0.0127,0.01,torch.bfloat16,1.0,,
+ag_news_frac100,3,NVIDIA GeForce RTX 5060 Ti,gpt2,30000,193.87,2.84,6.526,20.848,0.0111,0.0132,torch.bfloat16,1.0,,
+ag_news_frac100,overall,NVIDIA GeForce RTX 5060 Ti,gpt2,120000,736.44,9.19,6.526,20.848,,,torch.bfloat16,1.0,174.3,0.2555

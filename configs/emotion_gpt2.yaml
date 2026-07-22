@@ -1,0 +1,30 @@
+# GPT-2 reference configuration for the Emotion dataset.
+# Seeded configuration behind the paper's reported Emotion floor estimate;
+# one fixed, unswept configuration. See experiments/gpt2_more_datasets/.
+#
+# Dataset: dair-ai/emotion (verified at load time). 6 emotion classes
+#   0=sadness 1=joy 2=love 3=anger 4=fear 5=surprise.
+#   Standard splits: train 16,000 / validation 2,000 / test 2,000 (validation unused).
+#   Classes are imbalanced (train 572..5,362 per class; test 66..695 per class).
+# Full training set per class is used; the standard test split is the evaluation set.
+dataset:
+  source: hf
+  name: dair-ai/emotion
+  text_column: text
+  label_column: label
+  train_split: train
+  test_split: test
+model:
+  kind: gpt2
+  model_name: gpt2          # GPT-2 base, 124M params, native BPE tokenizer
+  max_length: 128           # right-truncation; documents kept from the start
+  epochs: 2
+  batch_size: 16            # micro-batch
+  grad_accum: 1             # effective batch = 16
+  learning_rate: 5.0e-5     # AdamW, linear decay to 0, no warmup
+  weight_decay: 0.0
+  warmup_ratio: 0.0
+  precision: bf16
+  seed: 7                   # python / numpy / torch
+  eval_batch_size: 32
+output: results/runs/emotion_gpt2

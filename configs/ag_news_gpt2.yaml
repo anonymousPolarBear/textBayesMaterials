@@ -1,0 +1,25 @@
+# GPT-2 reference configuration for AG News.
+# Seeded configuration behind the paper's reported AG News floor estimate; one
+# fixed, unswept configuration (this file is the source for the appendix
+# hyperparameter table). See experiments/gpt2_reference/.
+dataset:
+  source: hf
+  name: fancyzhx/ag_news
+  text_column: text
+  label_column: label
+  train_split: train
+  test_split: test
+model:
+  kind: gpt2
+  model_name: gpt2          # GPT-2 base, 124M params, native BPE tokenizer
+  max_length: 128           # right-truncation; documents kept from the start
+  epochs: 1
+  batch_size: 16            # micro-batch; VRAM-measured ~9 GB reserved on 16 GB card
+  grad_accum: 1             # effective batch = batch_size * grad_accum = 16
+  learning_rate: 5.0e-5     # AdamW, linear decay to 0, no warmup
+  weight_decay: 0.0
+  warmup_ratio: 0.0
+  precision: bf16           # falls back to fp16 if bf16 unsupported
+  seed: 7                   # python / numpy / torch
+  eval_batch_size: 32
+output: results/runs/ag_news_gpt2

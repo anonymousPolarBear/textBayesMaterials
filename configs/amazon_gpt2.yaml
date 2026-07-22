@@ -1,0 +1,38 @@
+# GPT-2 reference configuration for Amazon Reviews Full.
+# Seeded configuration behind the paper's reported Amazon floor estimate;
+# one fixed, unswept configuration. See experiments/gpt2_more_datasets/.
+#
+# Dataset: vgaraujov/amazon_review_full (verified at load time). This is the classic
+#   Zhang et al. (2015) Amazon Reviews Full 5-star corpus: 5 balanced classes
+#   (label 0..4 = 1..5 stars), 600,000/class train (3,000,000 total),
+#   130,000/class test (650,000 total). Columns: label / title / content.
+#   The exact id `fancyzhx/amazon_reviews_full` named in the work package does not
+#   exist on the Hub; this verified mirror carries the identical Zhang corpus.
+# Text field: the review body (`content`); the short `title` field is not used.
+# Subsampling: class-stratified, seed 7 (see subsample block); documented exact sizes
+#   land in experiments/gpt2_more_datasets/appendix-draft.md.
+dataset:
+  source: hf
+  name: vgaraujov/amazon_review_full
+  text_column: content
+  label_column: label
+  train_split: train
+  test_split: test
+subsample:
+  train_per_class: 20000
+  test_per_class: 5000
+  seed: 7
+model:
+  kind: gpt2
+  model_name: gpt2          # GPT-2 base, 124M params, native BPE tokenizer
+  max_length: 256           # right-truncation; documents kept from the start
+  epochs: 1
+  batch_size: 8             # micro-batch reduced for the longer 256-token sequences
+  grad_accum: 2             # effective batch = 16
+  learning_rate: 5.0e-5     # AdamW, linear decay to 0, no warmup
+  weight_decay: 0.0
+  warmup_ratio: 0.0
+  precision: bf16
+  seed: 7                   # python / numpy / torch
+  eval_batch_size: 16
+output: results/runs/amazon_gpt2

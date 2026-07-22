@@ -1,0 +1,31 @@
+# Embedding-mediated 1-NN (Cover--Hart) Bayes-error baseline.
+# Estimator operates on a vector embedding of the text, not on raw token
+# sequences; see src/textbayes/baselines.py and the appendix draft for the
+# data-processing caveat. Split seed 7 matches the rest of the repo.
+embedding:
+  method: sentence-transformers          # falls back to tfidf-svd (see runner) if unavailable
+  model_name: sentence-transformers/all-MiniLM-L6-v2
+  svd_components: 300                     # used only by the tfidf-svd fallback
+  batch_size: 64
+subsample:
+  n_train: 20000                          # cap for CPU tractability; full split used if smaller
+  n_test: 5000
+  seed: 7
+knn:
+  n_neighbors: 1
+  metric: euclidean                       # embeddings are L2-normalised, so this ranks like cosine
+datasets:
+  - name: ag_news
+    source: hf
+    hf_name: fancyzhx/ag_news
+    text_column: text
+    label_column: label
+    train_split: train
+    test_split: test
+  - name: imdb
+    source: hf
+    hf_name: stanfordnlp/imdb
+    text_column: text
+    label_column: label
+    train_split: train
+    test_split: test

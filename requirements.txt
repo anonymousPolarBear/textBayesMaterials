@@ -1,0 +1,10 @@
+# =============================================================================
+# Project dependencies
+# =============================================================================
+
+# All dependencies (runtime, dev, and optional extras) are declared in
+# pyproject.toml. This file installs the textbayes package in editable mode
+# with everything needed for development and the GPU reference runs. Drop
+# the `transformer` extra for a CPU-only n-gram install.
+
+-e .[dev,hf,transformer]

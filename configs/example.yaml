@@ -1,0 +1,36 @@
+# Example textbayes experiment configuration (local dataset)
+# Convention: config files are append-only once results are reported.
+# Tag the commit that produces reported results.
+#
+# Run with: textbayes run --config configs/example.yaml
+
+# ---------------------------------------------------------------------------
+# Dataset (local CSV or JSONL with text and label columns)
+# For Hugging Face datasets, see configs/ag_news_ngram.yaml
+# ---------------------------------------------------------------------------
+dataset:
+  source: local
+  path: data/raw/my_dataset.csv
+  text_column: text
+  label_column: label
+
+# ---------------------------------------------------------------------------
+# Split (fixed seed for reproducibility)
+# ---------------------------------------------------------------------------
+split:
+  test_size: 0.2
+  seed: 7
+
+# ---------------------------------------------------------------------------
+# Model (add-smoothed n-gram class-conditional language model)
+# ---------------------------------------------------------------------------
+model:
+  kind: ngram
+  order: 3
+  tokenizer: word
+  alpha: 0.1
+
+# ---------------------------------------------------------------------------
+# Output directory (class_metrics.csv, summary.json, predictions.csv)
+# ---------------------------------------------------------------------------
+output: results/runs/my_dataset

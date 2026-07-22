@@ -1,0 +1,3 @@
+dataset,embedding_method,embedding_model,embedding_dim,n_classes,n_train_full,n_test_full,n_train_used,n_test_used,subsample_seed,r_nn,bayes_lower,bayes_upper,embed_seconds,knn_seconds
+ag_news,sentence-transformers,sentence-transformers/all-MiniLM-L6-v2,384,4,120000,7600,20000,5000,7,0.1186,0.06185,0.1186,75.52,0.15
+imdb,sentence-transformers,sentence-transformers/all-MiniLM-L6-v2,384,2,25000,25000,20000,5000,7,0.3588,0.234293,0.3588,242.8,0.14

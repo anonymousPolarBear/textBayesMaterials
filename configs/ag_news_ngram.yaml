@@ -1,0 +1,13 @@
+dataset:
+  source: hf
+  name: fancyzhx/ag_news
+  text_column: text
+  label_column: label
+  train_split: train
+  test_split: test
+model:
+  kind: ngram
+  order: 3
+  tokenizer: word
+  alpha: 0.1
+output: results/runs/ag_news_ngram
